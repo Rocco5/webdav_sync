@@ -1,0 +1,108 @@
+{
+  "webdav": {
+    "base_url": "https://cloud.example.com/remote.php/dav/files/username",
+    "username": "dein-username",
+    "password": "dein-passwort"
+  },
+  
+  "sync_jobs": [
+    {
+      "name": "Dokumente",
+      "source_path": "/Dokumente",
+      "destination_path": "/Backup/Dokumente",
+      "description": "Wichtige Dokumente",
+      "exclude": [
+        "*.tmp",
+        "~$*",
+        "*.lnk"
+      ],
+      "active": true
+    },
+    {
+      "name": "Fotos",
+      "source_path": "/Fotos",
+      "destination_path": "/Backup/Fotos",
+      "description": "Fotobibliothek",
+      "exclude": [
+        "*.CR2",
+        "*.NEF",
+        "*.ARW",
+        ".thumbnails",
+        "Thumbs.db"
+      ],
+      "active": true
+    },
+    {
+      "name": "Projekte",
+      "source_path": "/Projekte",
+      "destination_path": "/Mirror/Projekte",
+      "description": "Aktive Projekte",
+      "exclude": [
+        "node_modules",
+        "node_modules/*",
+        ".git",
+        ".git/*",
+        "build/*",
+        "dist/*",
+        "__pycache__",
+        "*.pyc"
+      ],
+      "active": true
+    },
+    {
+      "name": "Archiv",
+      "source_path": "/Archiv",
+      "destination_path": "/Backup/Archiv",
+      "description": "Alte Dateien",
+      "active": false
+    }
+  ],
+  
+  "filters": {
+    "exclude": [
+      "*.tmp",
+      "*.temp",
+      "*.swp",
+      "*~",
+      ".DS_Store",
+      "Thumbs.db",
+      "desktop.ini",
+      ".git",
+      ".git/*",
+      ".svn",
+      ".svn/*",
+      "node_modules",
+      "node_modules/*",
+      "__pycache__",
+      "__pycache__/*",
+      "*.pyc",
+      ".idea",
+      ".vscode",
+      "*.log",
+      ".cache",
+      ".thumbnails"
+    ]
+  },
+  
+  "email": {
+    "enabled": true,
+    "smtp_server": "smtp.gmail.com",
+    "smtp_port": 587,
+    "smtp_user": "sync-notify@gmail.com",
+    "smtp_password": "ihr-gmail-app-passwort",
+    "from_address": "WebDAV Sync <sync-notify@gmail.com>",
+    "to_addresses": [
+      "admin@example.com"
+    ],
+    "use_tls": true,
+    "send_error_immediately": true,
+    "send_daily_report": true,
+    "daily_report_only_if_changes": true
+  },
+  
+  "logging": {
+    "log_file": "webdav_sync.log",
+    "max_bytes": 10485760,
+    "backup_count": 5
+  }
+}
